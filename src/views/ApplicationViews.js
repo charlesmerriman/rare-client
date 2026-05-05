@@ -28,6 +28,7 @@ import { UnapprovedPostList } from "../components/posts/UnapprovedPostList"
 import { ApprovedPostList } from "../components/posts/ApprovedPostList"
 import { PostSearch } from "../components/posts/PostSearch"
 import { DemotionQueueList } from "../components/users/DemotionQueueList"
+import { UserProfileEdit } from "../components/users/UserProfileEdit"
 import { ReactionCreate } from "../components/reactions/ReactionCreate"
 
 export const ApplicationViews = ({ token, setToken, isAdmin }) => {
@@ -51,6 +52,7 @@ export const ApplicationViews = ({ token, setToken, isAdmin }) => {
         <Route path="/posts/:postId/comments/new" element={<CommentCreate />} />
         <Route path="/comments/:commentId/edit" element={<CommentEdit />} />
         <Route path="/profiles/:userId" element={<UserProfileDetail />} />
+        <Route path="/profiles/:userId/edit" element={<UserProfileEdit />} />
         <Route path="/profiles/:userId/posts" element={<UserPostList />} />
         <Route element={<AdminOnly isAdmin={isAdmin} />}>
           <Route path="/tags/new" element={<TagCreate />} />

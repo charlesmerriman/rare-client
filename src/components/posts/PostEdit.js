@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import { useNavigate, useParams } from "react-router-dom"
+import ReactMarkdown from "react-markdown"
 import { getPost, updatePost, uploadPostImage } from "../../managers/PostManager"
 import { getCategories } from "../../managers/CategoryManager"
 
@@ -7,6 +8,8 @@ export const PostEdit = () => {
   const { postId } = useParams()
   const [post, setPost] = useState(null)
   const [categories, setCategories] = useState([])
+  const [showPreview, setShowPreview] = useState(false)
+  const [previewContent, setPreviewContent] = useState("")
   const titleRef = useRef()
   const categoryRef = useRef()
   const fileRef = useRef()
@@ -14,7 +17,7 @@ export const PostEdit = () => {
   const navigate = useNavigate()
 
   useEffect(() => {
-    getPost(postId).then(setPost)
+    getPost(postId).then(p => { setPost(p); setPreviewContent(p.content) })
     getCategories().then(setCategories)
   }, [postId])
 
@@ -76,8 +79,32 @@ export const PostEdit = () => {
         </div>
         <div className="field">
           <label className="label">Content</label>
+          <div className="tabs is-boxed mb-0">
+            <ul>
+              <li className={!showPreview ? "is-active" : ""}>
+                <a onClick={() => setShowPreview(false)}>Write</a>
+              </li>
+              <li className={showPreview ? "is-active" : ""}>
+                <a onClick={() => setShowPreview(true)}>Preview</a>
+              </li>
+            </ul>
+          </div>
           <div className="control">
-            <textarea className="textarea" ref={contentRef} defaultValue={post.content} required />
+            <textarea
+              className="textarea"
+              ref={contentRef}
+              defaultValue={post.content}
+              required
+              style={{ display: showPreview ? "none" : undefined }}
+              onChange={(e) => setPreviewContent(e.target.value)}
+            />
+            {showPreview && (
+              <div className="box content">
+                {previewContent
+                  ? <ReactMarkdown>{previewContent}</ReactMarkdown>
+                  : <p className="has-text-grey">Nothing to preview.</p>}
+              </div>
+            )}
           </div>
         </div>
         <div className="buttons">
