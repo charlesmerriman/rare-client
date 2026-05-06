@@ -13,7 +13,21 @@ export const Home = () => {
     <div className="container">
       <h2 className="title is-4 mt-4">Posts from Subscriptions</h2>
       {subscribedPosts.length === 0 ? (
-        <p>No posts from subscribed authors yet.</p>
+        <section className="hero is-medium">
+          <div className="hero-body">
+            <div className="has-text-centered">
+              <p className="title">Your feed is empty</p>
+              <p className="subtitle">
+                This feed shows the latest posts from authors you follow.
+                Browse all posts to discover writers you enjoy, then subscribe
+                to see their work here.
+              </p>
+              <Link to="/posts" className="button is-primary is-medium mt-2">
+                Browse Posts
+              </Link>
+            </div>
+          </div>
+        </section>
       ) : (
         <table className="table is-fullwidth is-striped">
           <thead>

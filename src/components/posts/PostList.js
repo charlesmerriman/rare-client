@@ -23,9 +23,9 @@ export const PostList = () => {
     : posts
 
   return (
-    <div className="container">
-      <h2 className="title is-4 mt-4">Posts</h2>
-      <div className="is-flex is-gap-4 mb-4" style={{ gap: "1rem" }}>
+    <div className="container mt-4">
+      <h2 className="title is-4">Posts</h2>
+      <div className="is-flex mb-5" style={{ gap: "1rem" }}>
         <div className="field">
           <div className="control">
             <div className="select">
@@ -51,31 +51,38 @@ export const PostList = () => {
           </div>
         </div>
       </div>
-      <table className="table is-fullwidth is-striped">
-        <thead>
-          <tr>
-            <th>Title</th>
-            <th>Author</th>
-            <th>Category</th>
-            <th>Published</th>
-          </tr>
-        </thead>
-        <tbody>
-          {filteredPosts.map(post => (
-            <tr key={post.id}>
-              <td>
-                <Link to={`/posts/${post.id}`}>{post.title}</Link>
-                {!post.approved && post.user.id === currentUserId && (
-                  <span className="tag is-warning ml-2">Pending Review</span>
-                )}
-              </td>
-              <td>{post.user.username}</td>
-              <td>{post.category ? post.category.label : "—"}</td>
-              <td>{post.publication_date}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+
+      <div className="columns is-multiline">
+        {filteredPosts.map(post => {
+          const authorName = `${post.user.first_name} ${post.user.last_name}`.trim() || post.user.username
+          return (
+            <div key={post.id} className="column is-one-third-desktop is-half-tablet">
+              <div className="card" style={{ height: "100%" }}>
+                <div className="card-content">
+                  <p className="title is-5 mb-1">
+                    <Link to={`/posts/${post.id}`}>{post.title}</Link>
+                    {!post.approved && post.user.id === currentUserId && (
+                      <span className="tag is-warning ml-2">Pending Review</span>
+                    )}
+                  </p>
+                  <p className="is-size-6 has-text-grey mb-3">{authorName}</p>
+                  <p className="content is-size-7 mb-3">{post.excerpt}</p>
+                  <div>
+                    {post.category && (
+                      <span className="tag is-link is-light mr-2">{post.category.label}</span>
+                    )}
+                    <span className="tag is-light">{post.publication_date}</span>
+                  </div>
+                </div>
+                <footer className="card-footer">
+                  <span className="card-footer-item">{post.comment_count} comments</span>
+                  <span className="card-footer-item">{post.reaction_count} reactions</span>
+                </footer>
+              </div>
+            </div>
+          )
+        })}
+      </div>
     </div>
   )
 }

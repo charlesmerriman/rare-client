@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from "react"
 import { useNavigate } from "react-router-dom"
+import ReactMarkdown from "react-markdown"
 import { createPost, uploadPostImage } from "../../managers/PostManager"
 import { getCategories } from "../../managers/CategoryManager"
 
 export const PostCreate = () => {
   const [categories, setCategories] = useState([])
+  const [showPreview, setShowPreview] = useState(false)
+  const [previewContent, setPreviewContent] = useState("")
   const titleRef = useRef()
   const categoryRef = useRef()
   const fileRef = useRef()
@@ -64,8 +67,31 @@ export const PostCreate = () => {
         </div>
         <div className="field">
           <label className="label">Content</label>
+          <div className="tabs is-boxed mb-0">
+            <ul>
+              <li className={!showPreview ? "is-active" : ""}>
+                <a onClick={() => setShowPreview(false)}>Write</a>
+              </li>
+              <li className={showPreview ? "is-active" : ""}>
+                <a onClick={() => setShowPreview(true)}>Preview</a>
+              </li>
+            </ul>
+          </div>
           <div className="control">
-            <textarea className="textarea" ref={contentRef} required />
+            <textarea
+              className="textarea"
+              ref={contentRef}
+              required
+              style={{ display: showPreview ? "none" : undefined }}
+              onChange={(e) => setPreviewContent(e.target.value)}
+            />
+            {showPreview && (
+              <div className="box content">
+                {previewContent
+                  ? <ReactMarkdown>{previewContent}</ReactMarkdown>
+                  : <p className="has-text-grey">Nothing to preview.</p>}
+              </div>
+            )}
           </div>
         </div>
         <div className="control">

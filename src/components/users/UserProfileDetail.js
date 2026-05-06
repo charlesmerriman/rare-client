@@ -82,6 +82,10 @@ export const UserProfileDetail = () => {
               <th>User Type</th>
               <td>{profile.user_type}</td>
             </tr>
+            <tr>
+              <th>Posts</th>
+              <td>{profile.post_count}</td>
+            </tr>
             {String(userId) === String(currentUserId) && (
               <tr>
                 <th>Subscribers</th>
@@ -94,6 +98,11 @@ export const UserProfileDetail = () => {
           <Link to={`/profiles/${userId}/posts`} className="button is-link">
             View Posts
           </Link>
+          {String(userId) === String(currentUserId) && (
+            <Link to={`/profiles/${userId}/edit`} className="button is-info ml-2">
+              Edit Profile
+            </Link>
+          )}
           {String(userId) !== String(currentUserId) && (
             profile.is_subscribed ? (
               <button

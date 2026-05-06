@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { Link, useNavigate, useParams } from "react-router-dom"
+import ReactMarkdown from "react-markdown"
 import { getPost, deletePost } from "../../managers/PostManager"
 import { getPostComments, deleteComment } from "../../managers/CommentManager"
 import { getPostReactions, addPostReaction, removePostReaction } from "../../managers/ReactionManager"
@@ -39,6 +40,11 @@ export const PostDetail = ({ isAdmin }) => {
   return (
     <section className="section">
       <div className="container">
+        {isAuthor && !post.approved && (
+          <div className="notification is-warning">
+            This post is pending approval and is not yet visible to other users.
+          </div>
+        )}
         <h1 className="title">{post.title}</h1>
         <p className="subtitle">
           By <Link to={`/profiles/${post.user.id}`}>{post.user.username}</Link>
@@ -55,7 +61,7 @@ export const PostDetail = ({ isAdmin }) => {
         )}
 
         <div className="content mb-5">
-          <p>{post.content}</p>
+          <ReactMarkdown>{post.content}</ReactMarkdown>
         </div>
 
         <div className="tags mb-4">
