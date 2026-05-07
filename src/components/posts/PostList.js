@@ -9,18 +9,29 @@ export const PostList = () => {
   const [categories, setCategories] = useState([])
   const [tags, setTags] = useState([])
   const [selectedCategory, setSelectedCategory] = useState("")
+  const [currentPage, setCurrentPage] = useState(1)
+  const [totalPages, setTotalPages] = useState(1)
   const navigate = useNavigate()
   const currentUserId = parseInt(localStorage.getItem("current_user_id"))
 
+  // Re-fetch whenever the page or category filter changes
   useEffect(() => {
-    getAllPosts().then(setPosts)
+    getAllPosts(currentPage, selectedCategory || null).then(data => {
+      setPosts(data.results)
+      setTotalPages(data.total_pages)
+    })
+  }, [currentPage, selectedCategory])
+
+  useEffect(() => {
     getCategories().then(setCategories)
     getTags().then(setTags)
   }, [])
 
-  const filteredPosts = selectedCategory
-    ? posts.filter(post => post.category && post.category.id === parseInt(selectedCategory))
-    : posts
+  const handleCategoryChange = (e) => {
+    setSelectedCategory(e.target.value)
+    // Reset to page 1 so we don't land on a non-existent page for the new filter
+    setCurrentPage(1)
+  }
 
   return (
     <div className="container mt-4">
@@ -29,7 +40,7 @@ export const PostList = () => {
         <div className="field">
           <div className="control">
             <div className="select">
-              <select value={selectedCategory} onChange={e => setSelectedCategory(e.target.value)}>
+              <select value={selectedCategory} onChange={handleCategoryChange}>
                 <option value="">All Categories</option>
                 {categories.map(cat => (
                   <option key={cat.id} value={cat.id}>{cat.label}</option>
@@ -53,7 +64,7 @@ export const PostList = () => {
       </div>
 
       <div className="columns is-multiline">
-        {filteredPosts.map(post => {
+        {posts.map(post => {
           const authorName = `${post.user.first_name} ${post.user.last_name}`.trim() || post.user.username
           return (
             <div key={post.id} className="column is-one-third-desktop is-half-tablet">
@@ -83,6 +94,38 @@ export const PostList = () => {
           )
         })}
       </div>
+
+      {totalPages > 1 && (
+        <nav className="pagination is-centered mt-5" role="navigation" aria-label="pagination">
+          <button
+            className="pagination-previous"
+            disabled={currentPage <= 1}
+            onClick={() => setCurrentPage(p => p - 1)}
+          >
+            Previous
+          </button>
+          <button
+            className="pagination-next"
+            disabled={currentPage >= totalPages}
+            onClick={() => setCurrentPage(p => p + 1)}
+          >
+            Next
+          </button>
+          <ul className="pagination-list">
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map(pageNum => (
+              <li key={pageNum}>
+                <button
+                  className={`pagination-link${currentPage === pageNum ? " is-current" : ""}`}
+                  aria-label={`Go to page ${pageNum}`}
+                  onClick={() => setCurrentPage(pageNum)}
+                >
+                  {pageNum}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </div>
   )
 }
