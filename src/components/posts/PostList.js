@@ -9,18 +9,19 @@ export const PostList = () => {
   const [categories, setCategories] = useState([])
   const [tags, setTags] = useState([])
   const [selectedCategory, setSelectedCategory] = useState("")
+  const [selectedSort, setSelectedSort] = useState("newest")
   const [currentPage, setCurrentPage] = useState(1)
   const [totalPages, setTotalPages] = useState(1)
   const navigate = useNavigate()
   const currentUserId = parseInt(localStorage.getItem("current_user_id"))
 
-  // Re-fetch whenever the page or category filter changes
+  // Re-fetch whenever the page, category filter, or sort order changes
   useEffect(() => {
-    getAllPosts(currentPage, selectedCategory || null).then(data => {
+    getAllPosts(currentPage, selectedCategory || null, selectedSort).then(data => {
       setPosts(data.results)
       setTotalPages(data.total_pages)
     })
-  }, [currentPage, selectedCategory])
+  }, [currentPage, selectedCategory, selectedSort])
 
   useEffect(() => {
     getCategories().then(setCategories)
@@ -30,6 +31,11 @@ export const PostList = () => {
   const handleCategoryChange = (e) => {
     setSelectedCategory(e.target.value)
     // Reset to page 1 so we don't land on a non-existent page for the new filter
+    setCurrentPage(1)
+  }
+
+  const handleSortChange = (e) => {
+    setSelectedSort(e.target.value)
     setCurrentPage(1)
   }
 
@@ -57,6 +63,17 @@ export const PostList = () => {
                 {tags.map(tag => (
                   <option key={tag.id} value={tag.id}>{tag.label}</option>
                 ))}
+              </select>
+            </div>
+          </div>
+        </div>
+        <div className="field">
+          <div className="control">
+            <div className="select">
+              <select value={selectedSort} onChange={handleSortChange}>
+                <option value="newest">Newest First</option>
+                <option value="most_commented">Most Commented</option>
+                <option value="most_reactions">Most Reactions</option>
               </select>
             </div>
           </div>

@@ -1,7 +1,7 @@
 import { API, authHeader } from "./api"
 
-export const getAllPosts = (page = 1, categoryId = null) => {
-  const params = new URLSearchParams({ page })
+export const getAllPosts = (page = 1, categoryId = null, sort = 'newest') => {
+  const params = new URLSearchParams({ page, sort })
   if (categoryId) params.set('category_id', categoryId)
   return fetch(`${API}/posts?${params}`, {
     headers: authHeader()
