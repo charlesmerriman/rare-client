@@ -1,42 +1,29 @@
-import { API, authHeader } from "./api"
+import { apiFetch } from "./api"
 
 export const getPostComments = (postId) => {
-  return fetch(`${API}/posts/${postId}/comments`, {
-    headers: authHeader()
-  }).then(res => res.json())
+  return apiFetch(`/posts/${postId}/comments`)
 }
 
 export const getComment = (commentId) => {
-  return fetch(`${API}/comments/${commentId}`, {
-    headers: authHeader()
-  }).then(res => res.json())
+  return apiFetch(`/comments/${commentId}`)
 }
 
 export const createComment = (postId, comment) => {
-  return fetch(`${API}/posts/${postId}/comments`, {
+  return apiFetch(`/posts/${postId}/comments`, {
     method: "POST",
-    headers: {
-      ...authHeader(),
-      "Content-Type": "application/json"
-    },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(comment)
-  }).then(res => res.json())
+  })
 }
 
 export const updateComment = (commentId, comment) => {
-  return fetch(`${API}/comments/${commentId}`, {
+  return apiFetch(`/comments/${commentId}`, {
     method: "PUT",
-    headers: {
-      ...authHeader(),
-      "Content-Type": "application/json"
-    },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(comment)
-  }).then(res => res.json())
+  })
 }
 
 export const deleteComment = (commentId) => {
-  return fetch(`${API}/comments/${commentId}`, {
-    method: "DELETE",
-    headers: authHeader()
-  })
+  return apiFetch(`/comments/${commentId}`, { method: "DELETE" })
 }

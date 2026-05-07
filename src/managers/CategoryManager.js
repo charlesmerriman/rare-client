@@ -1,36 +1,29 @@
-import { API, authHeader } from "./api"
+import { apiFetch } from "./api"
 
 export const getCategories = () => {
-  return fetch(`${API}/categories`, {
-    headers: authHeader()
-  }).then(res => res.json())
+  return apiFetch("/categories")
 }
 
 export const getCategory = (id) => {
-  return fetch(`${API}/categories/${id}`, {
-    headers: authHeader()
-  }).then(res => res.json())
+  return apiFetch(`/categories/${id}`)
 }
 
 export const createCategory = (category) => {
-  return fetch(`${API}/categories`, {
+  return apiFetch("/categories", {
     method: "POST",
-    headers: { ...authHeader(), "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(category)
-  }).then(res => res.json())
+  })
 }
 
 export const updateCategory = (id, category) => {
-  return fetch(`${API}/categories/${id}`, {
+  return apiFetch(`/categories/${id}`, {
     method: "PUT",
-    headers: { ...authHeader(), "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(category)
-  }).then(res => res.json())
+  })
 }
 
 export const deleteCategory = (id) => {
-  return fetch(`${API}/categories/${id}`, {
-    method: "DELETE",
-    headers: authHeader()
-  })
+  return apiFetch(`/categories/${id}`, { method: "DELETE" })
 }

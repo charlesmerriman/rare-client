@@ -1,64 +1,49 @@
-import { API, authHeader } from "./api"
+import { apiFetch } from "./api"
 
 export const getProfiles = () => {
-  return fetch(`${API}/profiles`, {
-    headers: authHeader()
-  }).then(res => res.json())
+  return apiFetch("/profiles")
 }
 
 export const getProfile = (id) => {
-  return fetch(`${API}/profiles/${id}`, {
-    headers: authHeader()
-  }).then(res => res.json())
+  return apiFetch(`/profiles/${id}`)
 }
 
 export const deactivateUser = (id) => {
-  return fetch(`${API}/profiles/${id}/deactivate`, {
-    method: "PUT",
-    headers: authHeader()
-  })
+  return apiFetch(`/profiles/${id}/deactivate`, { method: "PUT" })
 }
 
 export const reactivateUser = (id) => {
-  return fetch(`${API}/profiles/${id}/reactivate`, {
-    method: "PUT",
-    headers: authHeader()
-  })
+  return apiFetch(`/profiles/${id}/reactivate`, { method: "PUT" })
 }
 
 export const changeUserType = (id, userType) => {
-  return fetch(`${API}/profiles/${id}/type`, {
+  return apiFetch(`/profiles/${id}/type`, {
     method: "PUT",
-    headers: { ...authHeader(), "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ user_type: userType })
   })
 }
 
 export const getDemotionQueue = () => {
-  return fetch(`${API}/demotionqueue`, {
-    headers: authHeader()
-  }).then(res => res.json())
+  return apiFetch("/demotionqueue")
 }
 
 export const cancelDemotionQueueItem = (id) => {
-  return fetch(`${API}/demotionqueue/${id}`, {
-    method: "DELETE",
-    headers: authHeader()
-  })
+  return apiFetch(`/demotionqueue/${id}`, { method: "DELETE" })
 }
 
 export const updateProfile = (id, data) => {
-  return fetch(`${API}/profiles/${id}`, {
+  return apiFetch(`/profiles/${id}`, {
     method: "PATCH",
-    headers: { ...authHeader(), "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data)
-  }).then(res => res.json())
+  })
 }
 
 export const uploadProfileImage = (id, formData) => {
-  return fetch(`${API}/profiles/${id}/image`, {
+  // No Content-Type header — browser sets it automatically with the multipart boundary
+  return apiFetch(`/profiles/${id}/image`, {
     method: "PUT",
-    headers: authHeader(),
     body: formData
-  }).then(res => res.json())
+  })
 }
