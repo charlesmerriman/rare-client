@@ -1,15 +1,9 @@
-import { API, authHeader } from "./api"
+import { apiFetch } from "./api"
 
 export const subscribeToUser = (authorId) => {
-  return fetch(`${API}/profiles/${authorId}/subscribe`, {
-    method: "POST",
-    headers: authHeader()
-  }).then(res => res.json())
+  return apiFetch(`/profiles/${authorId}/subscribe`, { method: "POST" })
 }
 
 export const unsubscribeFromUser = (authorId) => {
-  return fetch(`${API}/profiles/${authorId}/unsubscribe`, {
-    method: "DELETE",
-    headers: authHeader()
-  }).then(res => res.json())
+  return apiFetch(`/profiles/${authorId}/unsubscribe`, { method: "DELETE" })
 }

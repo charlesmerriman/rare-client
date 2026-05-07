@@ -1,36 +1,29 @@
-import { API, authHeader } from "./api"
+import { apiFetch } from "./api"
 
 export const getReactions = () => {
-  return fetch(`${API}/reactions`, {
-    headers: authHeader()
-  }).then(res => res.json())
+  return apiFetch("/reactions")
 }
 
 export const createReaction = (reaction) => {
-  return fetch(`${API}/reactions`, {
+  return apiFetch("/reactions", {
     method: "POST",
-    headers: { ...authHeader(), "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(reaction)
-  }).then(res => res.json())
+  })
 }
 
 export const getPostReactions = (postId) => {
-  return fetch(`${API}/posts/${postId}/reactions`, {
-    headers: authHeader()
-  }).then(res => res.json())
+  return apiFetch(`/posts/${postId}/reactions`)
 }
 
 export const addPostReaction = (postId, reactionId) => {
-  return fetch(`${API}/posts/${postId}/reactions`, {
+  return apiFetch(`/posts/${postId}/reactions`, {
     method: "POST",
-    headers: { ...authHeader(), "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ reaction_id: reactionId })
   })
 }
 
 export const removePostReaction = (postId, reactionId) => {
-  return fetch(`${API}/posts/${postId}/reactions/${reactionId}`, {
-    method: "DELETE",
-    headers: authHeader()
-  })
+  return apiFetch(`/posts/${postId}/reactions/${reactionId}`, { method: "DELETE" })
 }

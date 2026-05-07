@@ -1,4 +1,4 @@
-import { API, authHeader } from "./api"
+import { API, apiFetch } from "./api"
 
 export const loginUser = (user) => {
   return fetch(`${API}/login`, {
@@ -26,7 +26,5 @@ export const registerUser = (newUser) => {
 }
 
 export const getMe = () => {
-  return fetch(`${API}/me`, {
-    headers: authHeader()
-  }).then(res => res.json())
+  return apiFetch("/me")
 }
